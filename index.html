@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Tracker</title>
+    <link rel="stylesheet" href="./tailwind.css">
+       <!-- font-awesome  -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <!-- tailwindcss  / daisyui -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+<body class="sm:[80%] md:[80%] lg:[80%] ">
+
+    
+    <header class="w-[80%] mx-auto">
+        <h1 class="font-bold m-5 text-3xl text-[#002C5C]">Job Application Tracker</h1>
+        <div class="grid grid-cols-4 gap-6">
+            <div class="p-4 bg-gray-100 rounded-xl border-stone-600">
+                <h6>Total</h6>
+                <p id="total" class=" font-bold">0</p>
+            </div>
+            <div class="p-4 bg-gray-100 rounded-xl">
+                <h6>Applied</h6>
+                <p id="applied" class="text-[#002C5C] font-bold">0</p>
+            </div>
+            <div class="p-4 bg-gray-100 rounded-xl">
+                <h6>interview</h6>
+                <p id="interview" class="text-green-600 font-bold">0</p>
+            </div>
+            <div class="p-4 bg-gray-100 rounded-xl">
+                <h6>Rejected</h6>
+                <p id="rejected" class="text-red-600 font-bold">0</p>
+            </div>
+        </div>
+    </header>
+
+
+
+    <hr class="my-5">
+
+
+
+    <main class="w-[80%] mx-auto mb-10 ">
+        <div class="flex justify-between">
+        <h4 class="font-bold text-2xl  text-[#002C5C] pb-2">Available Jobs</h4>
+        <div class="flex gap-5 px-5">
+        <p class="text-[#64748B] font-bold text-2xl " id="totalss">0</p>
+        <div class="items-center"><h6>jobe</h6></div>
+        </div>
+        </div>
+        <div>
+            <button onclick="toggleStyle('all-btn')" class="bg-black text-white py-2 px-5 rounded-xl" id="all-btn">ALL</button>
+            <button onclick="toggleStyle('applied-btn')" class=" bg-gray-300 py-2 px-5 rounded-xl" id="applied-btn">Applied</button>
+            <button onclick="toggleStyle('interview-btn')" class="bg-gray-300 py-2 px-5 rounded-xl" id="interview-btn">Interview</button>
+            <button onclick="toggleStyle('rejected-btn')" class="bg-gray-300 py-2 px-5 rounded-xl" id="rejected-btn">Rejected</button>
+        </div>
+
+        <section id="filtered-section" class=" ">
+
+        </section>
+
+
+        <section id="allcards">
+
+            <!-- Card 1 -->
+
+            <div class="car  flex justify-baseline  rounded-xl mt-2  bg-gray-200">
+                <div class="space-y-6 p-6">
+                    <div class="">
+                        <h4 class="plantName font-bold text-xl">Mobile First Corp 1</h4>
+                        <p class="litinName text-[#64748B]">React Native Developer</p>
+                        <div class="pt-3">
+                            <div class=" flex gap-2 text-[#64748B]">
+                              <p class="remote"> Remote </p>  
+                              <p class="time"> • Full-time </p>  
+                              <p class="salary">• $130,000 - $175,000 </p> 
+                            </div>
+                            <div>
+                            <p class="not statu text-[#002C5C] mt-3 mb-3">Not Applied</p>
+                            <p class="notes">Build cross-platform mobile applications using React Native. Work on products used by millions of users worldwide.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                <div class=" flex gap-6 mb-2">
+                <button class="applied-btn  btn border-indigo-900 text-[#002C5C]">Applied</button>
+                <button class="interview-btn btn border-green-600 text-green-600">interview</button>
+                <button class="rejected-btn btn border-rose-600 text-red-600">Rejected</button>
+                </div>
+
+                </div>
+                
+                <div class="btn mt-4 mx-10">
+                    <i class="fa-regular fa-trash-can"></i>
+                </div>
+                
+            </div>
+
+            <!-- Card 2 -->
+
+
+            <div class="car  flex justify-baseline  rounded-xl mt-2  bg-gray-200">
+                <div class="space-y-6 p-6">
+                    <div class="">
+                        <h4 class="plantName font-bold text-xl">Mobile First Corp 2</h4>
+                        <p class="litinName text-[#64748B]">React Native Developer</p>
+                        <div class="pt-3">
+                            <div class=" flex gap-2 text-[#64748B]">
+                              <p class="remote"> Remote </p>  
+                              <p class="time"> • Full-time </p>  
+                              <p class="salary">• $130,000 - $175,000 </p> 
+                            </div>
+                            <div>
+                            <p class="not statu text-[#002C5C] mt-3 mb-3">Not Applied</p>
+                            <p class="notes">Build cross-platform mobile applications using React Native. Work on products used by millions of users worldwide.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                <div class=" flex gap-6 mb-2">
+                <button class="applied-btn  btn border-indigo-900 text-[#002C5C]">Applied</button>
+                <button class="interview-btn btn border-green-600 text-green-600">interview</button>
+                <button class="rejected-btn btn border-rose-600 text-red-600">Rejected</button>
+                </div>
+
+                </div>
+                
+                <div class="btn mt-4 mx-10">
+                    <i class="fa-regular fa-trash-can"></i>
+                </div>
+                
+            </div>
+
+            <!-- Card 3 -->
+
+
+            <div class="car  flex justify-baseline  rounded-xl mt-2  bg-gray-200">
+                <div class="space-y-6 p-6">
+                    <div class="">
+                        <h4 class="plantName font-bold text-xl">Mobile First Corp 3</h4>
+                        <p class="litinName text-[#64748B]">React Native Developer</p>
+                        <div class="pt-3">
+                            <div class=" flex gap-2 text-[#64748B]">
+                              <p class="remote"> Remote </p>  
+                              <p class="time"> • Full-time </p>  
+                              <p class="salary">• $130,000 - $175,000 </p> 
+                            </div>
+                            <div>
+                            <p class="not statu text-[#002C5C] mt-3 mb-3">Not Applied</p>
+                            <p class="notes">Build cross-platform mobile applications using React Native. Work on products used by millions of users worldwide.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                <div class=" flex gap-6 mb-2">
+                <button class="applied-btn  btn border-indigo-900 text-[#002C5C]">Applied</button>
+                <button class="interview-btn btn border-green-600 text-green-600">interview</button>
+                <button class="rejected-btn btn border-rose-600 text-red-600">Rejected</button>
+                </div>
+
+                </div>
+                
+                <div class="btn mt-4 mx-10">
+                    <i class="fa-regular fa-trash-can"></i>
+                </div>
+                
+            </div>
+
+            <!-- Card 4 -->
+
+
+            <div class="car  flex justify-baseline  rounded-xl mt-2  bg-gray-200">
+                <div class="space-y-6 p-6">
+                    <div class="">
+                        <h4 class="plantName font-bold text-xl">Mobile First Corp 4</h4>
+                        <p class="litinName text-[#64748B]">React Native Developer</p>
+                        <div class="pt-3">
+                            <div class=" flex gap-2 text-[#64748B]">
+                              <p class="remote"> Remote </p>  
+                              <p class="time"> • Full-time </p>  
+                              <p class="salary">• $130,000 - $175,000 </p> 
+                            </div>
+                            <div>
+                            <p class="not statu text-[#002C5C] mt-3 mb-3">Not Applied</p>
+                            <p class="notes">Build cross-platform mobile applications using React Native. Work on products used by millions of users worldwide.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                <div class=" flex gap-6 mb-2">
+                <button class="applied-btn  btn border-indigo-900 text-[#002C5C]">Applied</button>
+                <button class="interview-btn btn border-green-600 text-green-600">interview</button>
+                <button class="rejected-btn btn border-rose-600 text-red-600">Rejected</button>
+                </div>
+
+                </div>
+                
+                <div class="btn mt-4 mx-10">
+                    <i class="fa-regular fa-trash-can"></i>
+                </div>
+                
+            </div>
+
+            <!-- Card 5 -->
+
+
+            
+            <div class="car  flex justify-baseline  rounded-xl mt-2  bg-gray-200">
+                <div class="space-y-6 p-6">
+                    <div class="">
+                        <h4 class="plantName font-bold text-xl">Mobile First Corp 5</h4>
+                        <p class="litinName text-[#64748B]">React Native Developer</p>
+                        <div class="pt-3">
+                            <div class=" flex gap-2 text-[#64748B]">
+                              <p class="remote"> Remote </p>  
+                              <p class="time"> • Full-time </p>  
+                              <p class="salary">• $130,000 - $175,000 </p> 
+                            </div>
+                            <div>
+                            <p class="not statu text-[#002C5C] mt-3 mb-3">Not Applied</p>
+                            <p class="notes">Build cross-platform mobile applications using React Native. Work on products used by millions of users worldwide.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                <div class=" flex gap-6 mb-2">
+                <button class="applied-btn  btn border-indigo-900 text-[#002C5C]">Applied</button>
+                <button class="interview-btn btn border-green-600 text-green-600">interview</button>
+                <button class="rejected-btn btn border-rose-600 text-red-600">Rejected</button>
+                </div>
+
+                </div>
+                
+                <div class="btn mt-4 mx-10">
+                    <i class="fa-regular fa-trash-can"></i>
+                </div>
+                
+            </div>
+
+            <!-- Card 6 -->
+
+
+            <div class="car  flex justify-baseline  rounded-xl mt-2  bg-gray-200">
+                <div class="space-y-6 p-6">
+                    <div class="">
+                        <h4 class="plantName font-bold text-xl">Mobile First Corp 6</h4>
+                        <p class="litinName text-[#64748B]">React Native Developer</p>
+                        <div class="pt-3">
+                            <div class=" flex gap-2 text-[#64748B]">
+                              <p class="remote"> Remote </p>  
+                              <p class="time"> • Full-time </p>  
+                              <p class="salary">• $130,000 - $175,000 </p> 
+                            </div>
+                            <div>
+                            <p class="not statu text-[#002C5C] mt-3 mb-3">Not Applied</p>
+                            <p class="notes">Build cross-platform mobile applications using React Native. Work on products used by millions of users worldwide.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                <div class=" flex gap-6 mb-2">
+                <button class="applied-btn  btn border-indigo-900 text-[#002C5C]">Applied</button>
+                <button class="interview-btn btn border-green-600 text-green-600">interview</button>
+                <button class="rejected-btn btn border-rose-600 text-red-600">Rejected</button>
+                </div>
+
+                </div>
+                
+                <div class="btn mt-4 mx-10">
+                    <i class="fa-regular fa-trash-can"></i>
+                </div>
+                
+            </div>
+
+            <!-- Card 7 -->
+
+
+            <div class="car  flex justify-baseline  rounded-xl mt-2  bg-gray-200">
+                <div class="space-y-6 p-6">
+                    <div class="">
+                        <h4 class="plantName font-bold text-xl">Mobile First Corp 7</h4>
+                        <p class="litinName text-[#64748B]">React Native Developer</p>
+                        <div class="pt-3">
+                            <div class=" flex gap-2 text-[#64748B]">
+                              <p class="remote"> Remote </p>  
+                              <p class="time"> • Full-time </p>  
+                              <p class="salary">• $130,000 - $175,000 </p> 
+                            </div>
+                            <div>
+                            <p class="not statu text-[#002C5C] mt-3 mb-3">Not Applied</p>
+                            <p class="notes">Build cross-platform mobile applications using React Native. Work on products used by millions of users worldwide.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                <div class=" flex gap-6 mb-2">
+                <button class="applied-btn  btn border-indigo-900 text-[#002C5C]">Applied</button>
+                <button class="interview-btn btn border-green-600 text-green-600">interview</button>
+                <button class="rejected-btn btn border-rose-600 text-red-600">Rejected</button>
+                </div>
+
+                </div>
+                
+                <div class="btn mt-4 mx-10">
+                    <i class="fa-regular fa-trash-can"></i>
+                </div>
+                
+            </div>
+
+            <!-- Card 8 -->
+
+
+            <div class="car  flex justify-baseline  rounded-xl mt-2  bg-gray-200">
+                <div class="space-y-6 p-6">
+                    <div class="">
+                        <h4 class="plantName font-bold text-xl">Mobile First Corp 8</h4>
+                        <p class="litinName text-[#64748B]">React Native Developer</p>
+                        <div class="pt-3">
+                            <div class=" flex gap-2 text-[#64748B]">
+                              <p class="remote"> Remote </p>  
+                              <p class="time"> • Full-time </p>  
+                              <p class="salary">• $130,000 - $175,000 </p> 
+                            </div>
+                            <div>
+                            <p class="not statu text-[#002C5C] mt-3 mb-3">Not Applied</p>
+                            <p class="notes">Build cross-platform mobile applications using React Native. Work on products used by millions of users worldwide.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                <div class=" flex gap-6 mb-2">
+                <button class="applied-btn  btn border-indigo-900 text-[#002C5C]">Applied</button>
+                <button class="interview-btn btn border-green-600 text-green-600">interview</button>
+                <button class="rejected-btn btn border-rose-600 text-red-600">Rejected</button>
+                </div>
+
+                </div>
+                
+                <div class="btn mt-4 mx-10">
+                    <i class="fa-regular fa-trash-can"></i>
+                </div>
+                
+            </div>
+
+           
+
+            <!-- Card 3 -->
+           
+
+            <!-- Card 4 -->
+            
+
+            <!-- Card 5 -->
+            
+
+            <!-- Card 6 -->
+            
+
+            <!-- Card 7 -->
+            
+            
+            <!-- Card 8 -->
+            
+
+            
+        </section>
+
+    </main>
+
+    <script src="./java.js"></script>
+</body>
+</html>
